@@ -286,6 +286,13 @@ h1 {
   border-color: var(--ink);
   color: var(--bg);
 }
+.button-soon {
+  color: var(--text);
+}
+.soon {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
 [aria-disabled="true"] {
   cursor: default;
 }
@@ -611,6 +618,9 @@ h1 {
 .switch {
   display: flex;
   gap: 16px;
+}
+.switch[hidden] {
+  display: none;
 }
 .switch button {
   padding-block: 4px;

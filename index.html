@@ -77,6 +77,15 @@
             </a>
           </li>
           <li>
+            <!-- Once the code is public: <a class="button" href="…" rel="noopener">, and drop "coming soon". -->
+            <span class="button button-soon">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" />
+              </svg>
+              Code <span class="soon">coming soon</span>
+            </span>
+          </li>
+          <li>
             <a class="button" href="https://dexretargetbench.github.io/" rel="noopener">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                 <path d="M2.5 13.5h11M4.5 13.5v-5M8 13.5v-9M11.5 13.5v-7" />
@@ -164,16 +173,15 @@
       <section class="section wrap" id="tasks" aria-labelledby="tasks-title">
         <div class="statement statement-wide">
           <h2 id="tasks-title">Retargeting is not as hard as it&nbsp;looks.</h2>
-          <!-- TODO: confirm "all 50" against the released results. -->
-          <p data-todo>
+          <p>
             LeanRetarget efficiently solves all 50 tasks of <a href="https://dexretargetbench.github.io/" rel="noopener">DexRetargetBench</a>:
             two&#8209;handed, multi&#8209;object, articulated and in&#8209;hand. Pick any one.
           </p>
           <p class="fine">In simulation, one policy per task.</p>
         </div>
 
-        <div class="stage" id="stage" data-mode="split">
-          <!-- split: two panes. overlay: one frame, human left of the divider, robot right of it. 3d: two 3D views that turn together. -->
+        <div class="stage" id="stage" data-mode="3d">
+          <!-- 3d: two 3D views that turn together. split: two clips. overlay: one frame, human left of the divider, robot right of it. -->
           <!-- The names stand above the frame: in these clips the action fills the picture. -->
           <div class="labels" aria-hidden="true"><span>Human</span><span id="robot-name"></span></div>
           <div class="screen" id="screen">
@@ -212,9 +220,9 @@
             <p class="task"><span class="task-title" id="task-title"></span> <span id="task-detail"></span></p>
             <div class="switch" id="robots" role="group" aria-label="Robot"></div>
             <div class="switch" id="modes" role="group" aria-label="View">
-              <button type="button" value="split">Side by side</button>
-              <button type="button" value="overlay">Overlay</button>
               <button type="button" value="3d">3D</button>
+              <button type="button" value="split">Video</button>
+              <button type="button" value="overlay">Video (Overlay)</button>
             </div>
           </div>
         </div>
