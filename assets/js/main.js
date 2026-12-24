@@ -501,6 +501,7 @@
   }
 
   const robots = $("robots");
+  robots.hidden = data.robots.length < 2;
   data.robots.forEach(function (entry) {
     const button = el("button", "", entry.name);
     button.type = "button";
@@ -609,8 +610,10 @@
   }
 
   const linked = taskAt(location.hash.slice(1));
-  // The overlay is the larger picture on a phone, so narrow screens start with it.
-  setMode(window.matchMedia("(max-width: 640px)").matches ? "overlay" : "split");
+  // The player starts in 3D, or with the clips where there is no WebGL. The overlay is the larger picture on
+  // a phone, so narrow screens start with it.
+  const webgl = Boolean(document.createElement("canvas").getContext("webgl2"));
+  setMode(window.matchMedia("(max-width: 640px)").matches ? "overlay" : webgl ? "3d" : "split");
   setRobot(robotKey);
   select(linked || tasks.find((task) => has(task, robotKey)) || tasks[0]);
   if (linked) stage.scrollIntoView();

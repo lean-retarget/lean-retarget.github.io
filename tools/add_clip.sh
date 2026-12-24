@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Add a robot's rollout of a task to the page: copy the clip into assets/media/tasks/ with its first
-# frame (shown until the clip is loaded) and its thumbnail (the task wall; taken 2 s in, once the hands
-# have arrived), then list everything present in assets/js/media.js.
+# frame (shown until the clip is loaded) and its thumbnail (the task wall; from the still if one is given,
+# otherwise taken 2 s in, once the hands have arrived), then list everything present in assets/js/media.js.
 #
-# Usage: tools/add_clip.sh <task> <robot> <clip.mp4>   e.g. tools/add_clip.sh taco-04 sharpa rollout.mp4
+# Usage: tools/add_clip.sh <task> <robot> <clip.mp4> [still.jpg]   e.g. tools/add_clip.sh taco-04 sharpa rollout.mp4
 #        tools/add_clip.sh <task> <robot> <directory>  the rollout's 3D track: track.json and track.bin.gz
 #        tools/add_clip.sh                             only rewrite assets/js/media.js
 #
@@ -23,7 +23,8 @@ if [ $# -gt 0 ] && [ -d "$3" ]; then
 elif [ $# -gt 0 ]; then
   [ "$3" -ef "$name.mp4" ] || cp "$3" "$name.mp4"
   "${ffmpeg[@]}" -v error -y -i "$name.mp4" -frames:v 1 -vf scale=1280:720 -q:v 3 "$name.jpg"
-  "${ffmpeg[@]}" -v error -y -ss 2 -i "$name.mp4" -frames:v 1 -vf scale=320:180 -q:v 4 "$name.thumb.jpg"
+  if [ $# -gt 3 ]; then still=(-i "$4"); else still=(-ss 2 -i "$name.mp4"); fi
+  "${ffmpeg[@]}" -v error -y "${still[@]}" -frames:v 1 -vf scale=320:180 -q:v 4 "$name.thumb.jpg"
 fi
 
 {

@@ -41,11 +41,11 @@ comment (`grep -n TODO index.html`).
 
 - Venue, once accepted.
 - Paper link, in the navigation and on the button: give it an `href` and remove `aria-disabled`.
+- Code link, once it is released: the button says "coming soon" until then.
 - Abstract of the paper's public version.
 - Teaser video: `assets/media/teaser.mp4`; the tag to use is in `index.html`.
-- "All 50 tasks": confirm against the released results.
 - LeanRetarget's entry on the DexRetargetBench leaderboard, which the page points to for every comparison.
-- Rollout clips: every task, for each robot in `robots`; remove a robot that has none. The robots' 3D tracks, and the Wuji hand's 3D asset.
+- Rollout clips: every task, for each robot in `robots`; remove a robot that has none.
 - Titles of the tasks that have none in `content.js`.
 - BibTeX entry: check the type, year and link once the paper is public.
 - Remove `data-draft` from `<html>` and the `<meta name="robots" content="noindex">` tag.
@@ -60,8 +60,11 @@ in `content.js`). A rollout clip must match them: 16:9, same camera, frame `i` a
 The two play as one clip, side by side or overlaid in one frame.
 
 ```bash
-tools/add_clip.sh taco-04 sharpa rollout.mp4
+tools/add_clip.sh taco-04 sharpa rollout.mp4 closeup.jpg
 ```
+
+The last argument is the picture on the task wall: a 16:9 still in the view of the demonstration's own
+still. Without it the wall shows the clip 2 s in.
 
 The task is `<dataset>-<number>`, numbered in the order of `content.js`; the same key is its address
 on the page (`#taco-04`). Until a rollout is there, its pane stays empty and the wall shows the

@@ -2,10 +2,10 @@
 // A rollout's files are found by the task's key, <dataset>-<number>: see tools/add_clip.sh. A task without a
 // title is shown as its dataset and number.
 window.LR = {
-  // The robots the player can switch between. The key is also the role in the clips' file names.
+  // The robots the player can switch between; the switch shows when there is more than one.
+  // The key is also the role in the clips' file names.
   robots: [
     { key: "sharpa", name: "Sharpa Wave", model: "https://dexretargetbench.github.io/assets/media/web3d/robots/vw_free_sharpa_wave" },
-    { key: "wuji", name: "Wuji Hand", model: "assets/media/robots/vw_free_wuji_hand2_2" }, // not exported yet
   ],
 
   // The demonstrations' clips, read from the benchmark's page.
