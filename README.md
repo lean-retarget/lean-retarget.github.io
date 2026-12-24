@@ -13,7 +13,8 @@ The page should hold nothing that is not needed. White ground (`#ffffff`), title
 `#555555`, hairlines `#e5e5e5`, and one accent (`#285780`, the launch
 video's blue) that stands for LeanRetarget and marks the task being played; other methods are grey. One type family in weights 400 to 600: Inter for text, and Inter Tight,
 its display cut, for the title, headings and large figures, set large and lightly tracked with room
-around them. Corners of at most 4 px; no cards, shadows, gradients or dark theme. Sections are 80 to
+around them. Corners of at most 4 px; no cards, gradients or dark theme, and one soft shadow, under
+the moving pictures (`--float`). Sections are 80 to
 120 px apart.
 
 ## Story

@@ -1,8 +1,7 @@
 /* LeanRetarget project page.
- * White, one type family, hairlines. Nothing that is not needed: no cards, shadows, gradients or
- * dark theme. The one accent stands for LeanRetarget and marks the task being played. The clips are rendered on white, as the
- * page is: the opening cases float on a soft shadow, and the flat pictures (teaser, task player) sit
- * in a one-pixel frame of the title's ink.
+ * White, one type family, hairlines. Nothing that is not needed: no cards, gradients or dark
+ * theme. The one accent stands for LeanRetarget and marks the task being played. The clips are
+ * rendered on white, as the page is, so what moves floats on a soft shadow: the opening cases, the launch video, the task player.
  * Inter sets the text; Inter Tight, its display cut, sets the title, headings and large figures:
  * large, lightly tracked, with room around them. */
 
@@ -35,7 +34,7 @@
   --error: #c43428;
   --bar: #a9a9a9; /* everyone else */
   --empty: #f7f7f7; /* a slot whose clip is not there yet */
-  --frame: var(--ink); /* the line around a moving picture */
+  --float: 0 1px 3px rgba(0, 0, 0, 0.04), 0 28px 64px -28px rgba(0, 0, 0, 0.34); /* the shadow under a moving picture */
   --todo: #b7791f;
 
   --wrap: 1040px;
@@ -295,8 +294,8 @@ h1 {
 /* ---------- Opening cases ---------- */
 
 /* The current case in the middle; its neighbours stand behind it at the sides, turned towards it.
- * A card is a white plane with a hairline edge that floats over the white page on a soft shadow, the
- * one place the page uses a shadow: it is what separates white from white and makes the turn legible.
+ * A card is a white plane with a hairline edge that floats over the white page on a soft shadow: it is
+ * what separates white from white and makes the turn legible. The launch video and the task player have the same.
  * The width also follows the window's height, so a case and its names fit on one screen. */
 .cases {
   --case: min(920px, (100vh - 140px) * 2, 76vw);
@@ -350,9 +349,7 @@ h1 {
 }
 .slide[data-pos="0"] {
   z-index: 3;
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.04),
-    0 28px 64px -28px rgba(0, 0, 0, 0.34);
+  box-shadow: var(--float);
 }
 .slide[data-pos="-1"],
 .slide[data-pos="1"] {
@@ -432,13 +429,9 @@ h1 {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--frame);
-}
-.teaser-empty {
-  display: grid;
-  place-items: center;
-  background: var(--empty);
-  font-size: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--float);
 }
 
 /* ---------- Task player ---------- */
@@ -457,7 +450,10 @@ h1 {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--frame);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--float);
 }
 .pane {
   position: relative;
