@@ -1,6 +1,6 @@
 /* LeanRetarget project page.
  * White, one type family, hairlines. Nothing that is not needed: no cards, shadows, gradients or
- * dark theme. The one accent marks the task being played. The clips are rendered on white, as the
+ * dark theme. The one accent stands for LeanRetarget and marks the task being played. The clips are rendered on white, as the
  * page is: the opening cases float on a soft shadow, and the flat pictures (teaser, task player) sit
  * in a one-pixel frame of the title's ink.
  * Inter sets the text; Inter Tight, its display cut, sets the title, headings and large figures:
@@ -31,7 +31,9 @@
   --ink: #171717; /* titles */
   --text: #555555; /* body */
   --line: #e5e5e5;
-  --accent: #667c70;
+  --accent: #285780; /* LeanRetarget, as in the launch video */
+  --error: #c43428;
+  --bar: #a9a9a9; /* everyone else */
   --empty: #f7f7f7; /* a slot whose clip is not there yet */
   --frame: var(--ink); /* the line around a moving picture */
   --todo: #b7791f;
@@ -213,13 +215,6 @@ h1 {
   text-wrap: balance;
 }
 
-.tagline {
-  margin-top: clamp(10px, 1.4vw, 16px);
-  font-size: clamp(1.0625rem, 1.9vw, 1.3125rem);
-  letter-spacing: -0.006em;
-  text-wrap: balance;
-}
-
 .authors,
 .affiliations,
 .links {
@@ -308,6 +303,19 @@ h1 {
   --side: min(0.4 * var(--case), 50vw - 28px - 0.35 * var(--case)); /* keeps the outer edges in the window */
   --side-scale: 0.6;
   overflow-x: clip;
+}
+.definition {
+  max-width: 46rem;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  font-size: clamp(1.0625rem, 1.9vw, 1.3125rem);
+  line-height: 1.4;
+  letter-spacing: -0.006em;
+  text-align: center;
+  text-wrap: balance;
+}
+.definition strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 .slides {
   position: relative;
@@ -422,6 +430,7 @@ h1 {
 
 .teaser {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--frame);
 }
@@ -675,11 +684,21 @@ h1 {
   pointer-events: none;
 }
 
+.filters {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: clamp(40px, 5vw, 56px);
+  font-size: 0.875rem;
+}
+.cell.is-other img {
+  opacity: 0.18;
+}
+
 /* The task wall: one row per dataset, ten tasks each. */
 .wall {
   display: grid;
   gap: 8px;
-  margin-top: clamp(40px, 5vw, 56px);
+  margin-top: 16px;
 }
 .wall-row {
   display: grid;
@@ -729,6 +748,7 @@ h1 {
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
 }
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -795,6 +815,16 @@ h1 {
 .statement-wide p {
   max-width: 44rem;
 }
+/* Where to go next: the benchmark, large enough not to be missed. */
+.statement .onward {
+  margin-top: clamp(24px, 3.4vw, 40px);
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+}
+.onward a {
+  color: var(--accent);
+  font-weight: 600;
+}
 .statement-last {
   margin-bottom: 0;
 }
@@ -806,39 +836,111 @@ h1 {
   height: auto;
 }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px clamp(24px, 4vw, 48px);
-  margin-top: clamp(40px, 6vw, 64px);
+.statement em {
+  color: var(--accent);
+  white-space: nowrap;
+  font-style: normal;
 }
+
+/* Number, text, loop. One line runs through the numbers: each step hands its result to the next. */
 .steps li {
-  display: flex;
-  flex-direction: column;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 2.4vw, 32px);
 }
-.step-label {
-  font-size: 0.8125rem;
+.steps li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 28px;
+  border-left: 1px solid var(--line);
+}
+.steps li:first-child::before {
+  top: 50%;
+}
+.steps li:last-child::before {
+  bottom: 50%;
+}
+.steps video {
+  width: 100%;
+  height: auto;
+}
+.step-number {
+  position: relative; /* above the line */
+  padding-block: 10px;
+  background: var(--bg);
+  color: var(--accent);
+  font: 600 clamp(2.5rem, 5vw, 3.5rem) / 1 var(--display);
+  text-align: center;
 }
 .steps h3 {
-  margin: 6px 0 10px;
+  margin: 0 0 12px;
   color: var(--ink);
-  font: 600 1.3125rem/1.25 var(--display);
-  letter-spacing: -0.008em;
+  font: 600 clamp(1.375rem, 2.7vw, 1.8125rem) / 1.15 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .step-out {
-  margin-top: auto;
-  padding-top: 14px;
+  margin-top: 16px;
   color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 500;
 }
-.step-out::before {
-  content: "Output  ";
+.step-out span::before {
+  content: " → ";
+  white-space: pre;
+}
+.step-out span {
   color: var(--text);
   font-weight: 400;
-  white-space: pre;
+}
+
+/* Step 2: the part of the clip that is playing is in full ink. */
+.commands {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.commands button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0 10px 14px;
+  border-left: 2px solid var(--line);
+  text-align: left;
+}
+.commands strong {
+  flex: none;
+  font: 600 1.625rem/1.1 var(--display);
+}
+.commands button:hover {
+  color: var(--ink);
+}
+.commands button[aria-pressed="true"] {
+  border-left-color: currentColor;
+  color: var(--ink);
+}
+.commands button[value="direct"][aria-pressed="true"] strong {
+  color: var(--error);
+}
+.commands button[value="optimized"][aria-pressed="true"] strong {
+  color: var(--accent);
+}
+
+.pipeline {
+  margin-top: clamp(40px, 6vw, 64px);
+  font-size: 0.9375rem;
+}
+.pipeline summary {
+  cursor: pointer;
+}
+.pipeline summary:hover {
+  color: var(--ink);
+}
+.pipeline .figure {
+  margin-top: 24px;
 }
 
 .fine {
@@ -846,21 +948,169 @@ h1 {
   line-height: 1.6;
 }
 
-/* What the steps come to: smaller than a section's heading, larger than the text. */
-.conclusion {
-  margin-top: clamp(56px, 8vw, 96px);
+.centred {
+  max-width: 44rem;
+  margin: 24px auto 0;
   text-align: center;
+  text-wrap: balance;
 }
-.conclusion-line {
+
+.centred + .centred {
+  margin-top: 8px;
+}
+
+/* ---------- The question ---------- */
+
+/* The title and the contrast below it fit in one window. */
+#question .statement {
+  max-width: 60rem;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+#question h2 {
+  font-size: clamp(1.75rem, 4.2vw, 3rem);
+}
+#question h2 span {
+  display: block;
+}
+/* What methods add on the left, what is left without it on the right, and the hand they are about in between. */
+.contrast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.contrast video {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.contrast h3 {
   color: var(--ink);
-  font: 600 clamp(1.5rem, 3.4vw, 2.25rem) / 1.15 var(--display);
+  font: 600 clamp(1.375rem, 2.6vw, 1.75rem) / 1.2 var(--display);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.conclusion p + p {
-  max-width: 34rem;
-  margin: 14px auto 0;
+.removed p {
+  margin-top: 12px;
+}
+.mechanisms {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 20px;
+}
+.mechanisms li {
+  padding: 0.45em 0.75em;
+  background: #dcdcdc;
+  color: #444444;
+  font: 600 1.0625rem/1.2 var(--display);
+  white-space: nowrap;
+}
+/* Thrown on, not laid out. */
+.mechanisms li:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+.mechanisms li:nth-child(even) {
+  margin-left: 18px;
+  transform: rotate(1.5deg);
+}
+.mechanisms sup {
+  margin-left: 0.15em;
+  font-size: 0.65em;
+  font-weight: 500;
+}
+
+/* ---------- Numbers and bars ---------- */
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4vw, 48px);
+}
+.numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  text-align: center;
+}
+.numbers dt {
+  max-width: 17em;
+  margin: 10px auto 0;
   text-wrap: balance;
+}
+.numbers dd {
+  color: var(--ink);
+  font: 600 clamp(2.75rem, 5.6vw, 4rem) / 1.05 var(--display);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* A table whose first figure is drawn as a bar. The bar's cell keeps room for the figure behind it. */
+.bars {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.bars th {
+  font-weight: 400;
+  text-align: left;
+}
+.bars thead th {
+  padding-bottom: 8px;
+  font-size: 0.8125rem;
+}
+.bars tbody th {
+  width: 18.5rem;
+  padding: 7px 24px 7px 0;
+}
+.bars td {
+  padding: 7px 0;
+  color: var(--ink);
+}
+.bars td + td,
+.bars thead th:nth-child(3) {
+  width: 8.5rem;
+  text-align: right;
+}
+.bars i {
+  display: inline-block;
+  width: calc((100% - 5rem) * var(--v) / 100);
+  height: 16px;
+  margin-right: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+  vertical-align: -2px;
+}
+.bars .ours th,
+.bars .ours td {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bars .ours i {
+  background: var(--accent);
+}
+.bars .group th {
+  padding-top: 28px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.takeaway {
+  max-width: 44rem;
+  margin: 40px auto 0;
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.9vw, 1.3125rem);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.subhead {
+  margin: clamp(64px, 9vw, 104px) 0 clamp(28px, 4vw, 44px);
+  color: var(--ink);
+  font: 600 clamp(1.5rem, 3.4vw, 2.25rem) / 1.15 var(--display);
+  letter-spacing: -0.01em;
+  text-align: center;
 }
 
 /* ---------- Citation ---------- */
@@ -904,13 +1154,6 @@ pre {
 
 /* ---------- Narrow screens ---------- */
 
-@media (max-width: 860px) {
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-}
-
 @media (max-width: 640px) {
   .cases {
     --case: calc(100vw - 2 * var(--gutter));
@@ -952,6 +1195,69 @@ pre {
   }
   .wall-cells {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .contrast,
+  .numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The number stays beside its text; the loop goes below, over the line. */
+  .steps li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
+    padding-block: 0 20px;
+  }
+  .steps li::before {
+    display: none;
+  }
+  .step-number {
+    padding-block: 0;
+    font-size: 2rem;
+  }
+  .steps video {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+  .added,
+  .removed {
+    text-align: center;
+  }
+  .mechanisms {
+    justify-items: center;
+  }
+  .contrast video {
+    width: 80%;
+    margin-inline: auto;
+  }
+  /* A row's name stands above its bar. */
+  .bars thead {
+    display: none;
+  }
+  .bars tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    padding-block: 5px;
+  }
+  .bars tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 0;
+    font-size: 0.9375rem;
+  }
+  .bars td {
+    padding: 2px 0;
+  }
+  .bars td + td {
+    width: auto;
+  }
+  /* The column's name, which the hidden head no longer gives. */
+  .bars td + td::before {
+    content: "acc. ";
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .bars-time tr {
+    grid-template-columns: minmax(0, 1fr);
   }
   /* The figure stays legible: it keeps a readable width and scrolls sideways. */
   .figure {

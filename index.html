@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- data-draft outlines every placeholder (data-todo). Remove the attribute, and the robots tag below, at launch. -->
-<html lang="en" data-draft>
+<!-- Remove the robots tag below at launch. -->
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +21,7 @@
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Change ?v= here and on the scripts below with every update, so browsers do not keep an old copy. -->
-    <link rel="stylesheet" href="assets/css/style.css?v=20261224-8" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261224-19" />
     <!-- For the 3D view; nothing loads until a visitor asks for it. -->
     <script type="importmap">
       { "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
@@ -33,8 +33,7 @@
     <header class="nav wrap">
       <a class="wordmark" href="#top">LeanRetarget</a>
       <nav aria-label="Links">
-        <!-- TODO: paper link. Give it an href and remove aria-disabled, here and on the button below. -->
-        <a aria-disabled="true" data-todo>Paper</a>
+        <!-- TODO: once the paper is out, <a href="…" rel="noopener">Paper</a> here, and the button below as a link. -->
         <a href="https://dexretargetbench.github.io/" rel="noopener">Benchmark</a>
       </nav>
     </header>
@@ -43,7 +42,6 @@
       <section class="hero wrap">
         <h1>LeanRetarget</h1>
         <p class="question">Are We Overcomplicating Physics&#8209;Based Dexterous Retargeting?</p>
-        <p class="tagline">Simple by design.</p>
 
         <!-- A name links to the author's page; the number names the affiliation. -->
         <ul class="authors">
@@ -65,15 +63,20 @@
           <li><sup>*</sup>Equal contribution</li>
           <li><sup>†</sup>Corresponding author</li>
         </ul>
-        <!-- TODO: once accepted, e.g. <p class="venue">RSS 2027</p> -->
 
         <ul class="links">
           <li>
-            <a class="button button-primary" aria-disabled="true" data-todo>
+            <span class="button button-soon">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                 <path d="M3.5 2h6l3 3v9h-9z" /><path d="M9.5 2v3h3M6 8.5h4M6 11h4" />
               </svg>
-              Paper
+              Paper <span class="soon">coming soon</span>
+            </span>
+          </li>
+          <li>
+            <a class="button" href="#video">
+              <svg class="solid" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" /></svg>
+              Video
             </a>
           </li>
           <li>
@@ -98,6 +101,10 @@
 
       <!-- A few cases to open with, filled from content.js (cases): the current one in the middle, its neighbours at the sides. -->
       <section class="cases" id="cases" aria-label="Human demonstrations and robot rollouts">
+        <!-- What the task is, before anything about how it is solved. -->
+        <p class="definition wrap">
+          Turn a human hand demonstration into robot actions that move the object the same way, <strong>under&nbsp;physics.</strong>
+        </p>
         <div class="slides" id="slides"></div>
         <div class="cases-foot">
           <button class="play" id="cases-play" type="button" aria-label="Play">
@@ -108,76 +115,187 @@
         </div>
       </section>
 
+      <section class="section wrap" id="video" aria-label="Video">
+        <video class="teaser" src="assets/media/teaser.mp4" poster="assets/media/teaser.jpg" width="1920" height="1080" controls playsinline preload="none"></video>
+      </section>
+
+      <!-- The question: one hand, between what methods add and what is left without it. -->
+      <section class="section wrap" id="question" aria-labelledby="question-title">
+        <div class="statement statement-wide">
+          <h2 id="question-title">Are we overcomplicating <span>physics&#8209;based dexterous&nbsp;retargeting?</span></h2>
+        </div>
+        <div class="contrast">
+          <div class="added">
+            <h3>It looks hard, so methods keep&nbsp;adding…</h3>
+            <ul class="mechanisms">
+              <li>+ Gravity curricula<sup>1</sup></li>
+              <li>+ Virtual object controllers<sup>2</sup></li>
+              <li>+ Contact force rewards<sup>3</sup></li>
+              <li>+ Contact matching<sup>4</sup></li>
+              <li>+ Contact wrench guidance<sup>5</sup></li>
+            </ul>
+          </div>
+          <video data-loop src="assets/media/story/cuboid.mp4?v=3" poster="assets/media/story/cuboid.jpg?v=3" muted loop playsinline preload="none" aria-label="A robot hand turning a cuboid between its fingers"></video>
+          <div class="removed">
+            <h3>We took it all&nbsp;out.</h3>
+            <p>No dynamics curriculum.<br />No contact supervision.</p>
+          </div>
+        </div>
+        <p class="fine centred">
+          The hand is LeanRetarget’s, in simulation.
+          <sup>1</sup>&nbsp;ReGrind. <sup>2</sup>&nbsp;DexMachina, CHORD, FlashDexRetarget. <sup>3</sup>&nbsp;ManipTrans. <sup>4</sup>&nbsp;DexMachina, ConTrack. <sup>5</sup>&nbsp;CHORD.
+        </p>
+      </section>
+
       <section class="section wrap" id="lean" aria-labelledby="lean-title">
         <div class="statement">
-          <!-- The name, as a dictionary would have it; the definition is the paper's own. -->
+          <!-- The answer, as a dictionary would have it; the definition is the paper's own. -->
           <p class="headword"><dfn>lean</dfn> <abbr title="adjective">adj.</abbr></p>
           <h2 id="lean-title">Efficient and free of unnecessary&nbsp;complexity.</h2>
-          <p>
-            Much of what makes retargeting hard can be solved before reinforcement learning begins. What is left is contact, and
-            plain RL can learn it: no dynamics curriculum, no contact supervision.
-          </p>
         </div>
-        <!-- TODO: the teaser video. Replace this slot with
-             <video class="teaser" src="assets/media/teaser.mp4" poster="assets/media/teaser.jpg" controls playsinline preload="none"></video> -->
-        <div class="teaser teaser-empty" data-todo>Teaser video</div>
+        <dl class="numbers">
+          <div>
+            <dt>diverse and challenging dexterous tasks, from DexRetargetBench</dt>
+            <dd>50</dd>
+          </div>
+          <div>
+            <dt>success, by DexRetargetBench’s criteria</dt>
+            <dd>100%</dd>
+          </div>
+          <div>
+            <dt>for a 20&#8209;second demonstration, on one RTX&nbsp;5090 GPU<sup>*</sup></dt>
+            <dd>~6 minutes</dd>
+          </div>
+        </dl>
+        <p class="fine centred">
+          <sup>*</sup> Full pipeline, until all DexRetargetBench success&#8209;rate criteria are met. Training longer is recommended for
+          higher tracking accuracy. All results are in simulation, with one policy per task.
+        </p>
       </section>
 
       <section class="section wrap" id="method" aria-labelledby="method-title">
         <div class="statement">
-          <h2 id="method-title">Three steps</h2>
+          <h2 id="method-title">Better <em>starting points,</em> not&nbsp;more&nbsp;machinery.</h2>
+          <p>Much of what makes retargeting hard can be solved before reinforcement learning begins.</p>
         </div>
 
-        <figure class="figure">
-          <img
-            src="assets/img/pipeline.png"
-            width="2400"
-            height="562"
-            loading="lazy"
-            alt="Overview. DexRetargetBench provides the task: hand–object data, robot embodiment, and trajectories with physical properties. LeanRetarget runs kinematic retargeting (spatial alignment), action retargeting (actuation compensation) and interaction retargeting (contact refinement). DexRetargetBench then rolls the policy out in its own physics and evaluates tracking accuracy, action quality and computation efficiency."
-          />
-        </figure>
-
+        <!-- One notebook through the three steps. The loops are cut from the launch video by media/launch_video/page_clips.py. -->
         <ol class="steps">
           <li>
-            <p class="step-label">1 · Kinematic retargeting</p>
-            <h3>Spatial alignment</h3>
-            <p>Fit the robot hand to the demonstration, fingertips first, without collisions.</p>
-            <p class="step-out">Kinematic reference</p>
+            <p class="step-number">1</p>
+            <div class="step-text">
+              <h3>Start from the right motion.</h3>
+              <p>Fit the robot hands to the demonstration: fingertips first, no collisions.</p>
+              <p class="step-out">Kinematic retargeting<span>kinematic reference</span></p>
+            </div>
+            <video data-loop src="assets/media/story/step-1.mp4?v=3" poster="assets/media/story/step-1.jpg?v=3" width="960" height="678" muted loop playsinline preload="none" aria-label="Human hands on a notebook are replaced by robot hands with the same fingertips"></video>
           </li>
           <li>
-            <p class="step-label">2 · Action retargeting</p>
-            <h3>Actuation compensation</h3>
-            <p>Find the commands that make the simulated actuators follow that motion, by trajectory optimization.</p>
-            <p class="step-out">Action reference</p>
+            <p class="step-number">2</p>
+            <div class="step-text">
+              <h3>Start from the right commands.</h3>
+              <!-- The clip shows one after the other; the buttons jump to either part. -->
+              <div class="commands" id="commands">
+                <button type="button" value="direct"><span>Command the motion directly, and the robot lags.</span> <strong>31.0&nbsp;mm</strong></button>
+                <button type="button" value="optimized"><span>Optimize the commands, and it keeps up.</span> <strong>0.5&nbsp;mm</strong></button>
+              </div>
+              <p class="fine">Mean fingertip error before learning, 50 tasks. In the clip, blue is the target.</p>
+              <p class="step-out">Action retargeting<span>action reference</span></p>
+            </div>
+            <video id="commands-clip" data-loop src="assets/media/story/step-2.mp4?v=3" poster="assets/media/story/step-2.jpg?v=3" width="960" height="1004" muted loop playsinline preload="none" aria-label="Robot hands lag behind their blue target, then follow it closely"></video>
           </li>
           <li>
-            <p class="step-label">3 · Interaction retargeting</p>
-            <h3>Contact refinement</h3>
-            <p>Train a residual policy on top of the action reference, under unmodified dynamics.</p>
-            <p class="step-out">Policy</p>
+            <p class="step-number">3</p>
+            <div class="step-text">
+              <h3>RL learns the rest: contact.</h3>
+              <p>A policy adds small corrections to those commands, trained under unmodified dynamics. The arrows are the forces its fingers apply.</p>
+              <p class="step-out">Interaction retargeting<span>policy</span></p>
+            </div>
+            <video data-loop src="assets/media/story/step-3.mp4?v=3" poster="assets/media/story/step-3.jpg?v=3" width="960" height="650" muted loop playsinline preload="none" aria-label="Robot hands open the notebook in simulation, with arrows for the contact forces"></video>
           </li>
         </ol>
 
-        <!-- What the three steps come to. -->
-        <div class="conclusion">
-          <p class="conclusion-line">Better starting points, not&nbsp;more&nbsp;machinery.</p>
-          <p>
-            The two references are where reinforcement learning starts: one in state space, one in action space. The
-            learning itself stays plain.
-          </p>
+        <details class="pipeline">
+          <summary>The whole pipeline, with the benchmark</summary>
+          <figure class="figure">
+            <img
+              src="assets/img/pipeline.png"
+              width="2400"
+              height="562"
+              loading="lazy"
+              alt="Overview. DexRetargetBench provides the task: hand–object data, robot embodiment, and trajectories with physical properties. LeanRetarget runs kinematic retargeting (spatial alignment), action retargeting (actuation compensation) and interaction retargeting (contact refinement). DexRetargetBench then rolls the policy out in its own physics and evaluates tracking accuracy, action quality and computation efficiency."
+            />
+          </figure>
+        </details>
+      </section>
+
+      <!-- The numbers of the ablation are the paper's Table I; --v is the bar's length in percent. -->
+      <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
+        <div class="statement">
+          <h2 id="evidence-title">The starting points do the work.</h2>
+          <p>Change one part of LeanRetarget at a time, and run all 50 tasks again.</p>
         </div>
+
+        <table class="bars">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Variant</span></th><th scope="col">Success</th><th scope="col">Tracking accuracy</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">LeanRetarget</th><td><i style="--v: 100"></i>100%</td><td>97.1</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="3">Weaken a starting point</th></tr>
+            <tr><th scope="row">TopoRetarget’s kinematic reference</th><td><i style="--v: 96"></i>96.0%</td><td>96.0</td></tr>
+            <tr><th scope="row">ReGrind’s kinematic reference</th><td><i style="--v: 88"></i>88.0%</td><td>89.3</td></tr>
+            <tr><th scope="row">FlashCHORD’s kinematic reference</th><td><i style="--v: 58.6"></i>58.6%</td><td>68.4</td></tr>
+            <tr><th scope="row">No action reference</th><td><i style="--v: 81.8"></i>81.8%</td><td>89.6</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="3">Add a training mechanism</th></tr>
+            <tr><th scope="row">Hand tracking rewards</th><td><i style="--v: 100"></i>100%</td><td>96.4</td></tr>
+            <tr><th scope="row">Contact reward</th><td><i style="--v: 100"></i>100%</td><td>92.6</td></tr>
+            <tr><th scope="row">Virtual object controller curriculum</th><td><i style="--v: 77"></i>77.0%</td><td>83.2</td></tr>
+            <tr><th scope="row">All three together</th><td><i style="--v: 95.6"></i>95.6%</td><td>91.9</td></tr>
+          </tbody>
+        </table>
+        <p class="takeaway">A weaker starting point lowers both success and accuracy.<br />No added mechanism improves either.</p>
+        <p class="fine centred">
+          10 rollouts per task. Success is judged on the object. Tracking accuracy is the area under the accuracy curve up to 10&nbsp;cm, in percent.
+          ReGrind yields no reference for 3 tasks, which count as failures.
+        </p>
+        <p class="fine centred">
+          Every variant here trains for a fixed budget, rather than stopping early based on evaluation during training. Results are from
+          the most accurate checkpoint within that budget. Tracking accuracy is therefore somewhat higher, as training runs longer.
+        </p>
+        <p class="fine centred">
+          These numbers may differ slightly from those on DexRetargetBench: the code and the tasks have had minor changes since this
+          ablation study, and training involves randomness.
+        </p>
+
+        <h3 class="subhead">And an order of magnitude faster.</h3>
+        <!-- synthesis_time_ratio on the DexRetargetBench leaderboard, suite v0.4, 2026-12-24. -->
+        <table class="bars bars-time">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Method</span></th><th scope="col">Compute time ÷ demonstration time, lower is better</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">LeanRetarget</th><td><i style="--v: 5.46"></i>42.4×</td></tr>
+            <tr><th scope="row">FlashCHORD</th><td><i style="--v: 58.26"></i>453×</td></tr>
+            <tr><th scope="row">FlashDexRetarget</th><td><i style="--v: 100"></i>777×</td></tr>
+          </tbody>
+        </table>
+        <p class="fine centred">
+          RL&#8209;based methods, timed on DexRetargetBench with one RTX&nbsp;5090 GPU, over all 50 tasks: preparation and training together.
+          For more methods and the latest numbers, see
+          <a href="https://dexretargetbench.github.io/#leaderboard" rel="noopener">DexRetargetBench</a>.
+        </p>
       </section>
 
       <!-- One player and every task under it. Both are filled from content.js; a clip that is not there yet leaves an empty slot. -->
       <section class="section wrap" id="tasks" aria-labelledby="tasks-title">
         <div class="statement statement-wide">
-          <h2 id="tasks-title">Retargeting is not as hard as it&nbsp;looks.</h2>
-          <p>
-            LeanRetarget efficiently solves all 50 tasks of <a href="https://dexretargetbench.github.io/" rel="noopener">DexRetargetBench</a>:
-            two&#8209;handed, multi&#8209;object, articulated and in&#8209;hand. Pick any one.
-          </p>
-          <p class="fine">In simulation, one policy per task.</p>
+          <h2 id="tasks-title">One recipe. 50&nbsp;tasks.</h2>
+          <p>The notebook was one of them. Turn it around in 3D, or pick any other.</p>
         </div>
 
         <div class="stage" id="stage" data-mode="3d">
@@ -227,44 +345,46 @@
           </div>
         </div>
 
+        <div class="switch filters" id="filters" role="group" aria-label="Kind of task"></div>
         <ol class="wall" id="wall" aria-label="Tasks"></ol>
         <noscript><p class="fine">The clips need JavaScript.</p></noscript>
       </section>
 
-      <section class="section wrap" id="results" aria-labelledby="results-title">
+      <!-- The answer to the title's question. -->
+      <section class="section wrap" id="conclusion" aria-labelledby="conclusion-title">
         <div class="statement statement-last">
-          <h2 id="results-title">Measured in the open</h2>
-          <!-- TODO: LeanRetarget's entry has to be on the leaderboard before launch. -->
-          <p data-todo>
-            Metrics, rollouts and comparisons with other methods are on the
-            <a href="https://dexretargetbench.github.io/#leaderboard" rel="noopener">DexRetargetBench leaderboard</a>.
+          <h2 id="conclusion-title">Retargeting is <em>not as hard</em> as&nbsp;it&nbsp;looks.</h2>
+          <p class="onward">
+            More metrics and comparisons on
+            <a href="https://dexretargetbench.github.io/#leaderboard" rel="noopener">DexRetargetBench&nbsp;→</a>
           </p>
         </div>
       </section>
 
       <section class="section wrap" id="citation" aria-labelledby="citation-title">
         <div class="prose">
-          <!-- TODO: the abstract of the paper's public version. -->
-          <details class="abstract" data-todo>
+          <!-- The arXiv version's abstract. -->
+          <details class="abstract">
             <summary class="label">Abstract</summary>
             <p>
-              Physics-based retargeting turns human demonstrations into physically feasible robot interactions, enabling scalable
-              data generation for dexterous manipulation. To address the high-dimensional, nonconvex optimization problem of
-              contact-rich hand-object interactions, existing methods have introduced increasingly complex training mechanisms,
-              such as dynamics curricula and various forms of contact supervision, that reshape or augment the problem. But are
-              these mechanisms truly necessary, or even beneficial? To examine this question, we revisit what makes retargeting
-              difficult to solve. We identify two aspects that can largely be addressed before reinforcement learning (RL):
-              preserving hand-object spatial relationships across embodiments and determining the actions needed to track the
-              resulting motion under robot dynamics. Addressing both provides favorable starting points for RL in state and action
-              spaces, respectively, yet existing methods tend to focus on the former. Guided by this insight, we develop from the
-              ground up a streamlined retargeting framework, LeanRetarget, that builds on well-designed kinematic and
-              actuator-aware action references, leaving RL to focus on contact interactions and feedback corrections without
-              elaborate training mechanisms. For systematic evaluation, we establish DexRetargetBench, a unified benchmark of 50
-              diverse and challenging hand-object interaction sequences. Despite its simplicity, LeanRetarget achieves a 100%
-              success rate, substantially outperforms existing methods in tracking accuracy and action quality, and is 10× faster
-              than the RL baselines. Our findings suggest that improving the starting point for learning can make the underlying
-              problem substantially easier to solve, offering a simpler and more effective alternative to adding complexity to the
-              learning process itself.
+              Physics-based retargeting turns human demonstrations into physically feasible robot interactions,
+              enabling scalable data generation for dexterous manipulation. To address the high-dimensional, nonconvex
+              optimization problem of contact-rich hand-object interactions, existing methods have introduced
+              increasingly complex training mechanisms, such as dynamics curricula and various forms of contact
+              supervision, that reshape or augment the problem. But are these mechanisms truly necessary, or even
+              beneficial? To examine this question, we revisit what makes retargeting difficult to solve. We identify
+              two aspects that can largely be addressed before reinforcement learning (RL): preserving hand-object
+              spatial relationships across embodiments and determining the actions needed to track the resulting
+              motion under robot dynamics. Addressing both provides favorable starting points for RL in state and
+              action spaces, respectively, yet existing methods tend to focus on the former. Guided by this insight,
+              we develop from the ground up a streamlined retargeting framework, LeanRetarget, that builds on
+              well-designed kinematic and actuator-aware action references, leaving RL to focus on contact
+              interactions and feedback corrections without elaborate training mechanisms. We evaluate it on 50
+              diverse and challenging hand-object interaction sequences from the DexRetargetBench benchmark. Despite
+              its simplicity, LeanRetarget achieves a 100% success rate, substantially outperforms existing methods in
+              tracking accuracy and action quality, and is 10× faster than the RL baselines. Our findings suggest that
+              improving the starting point for learning can make the underlying problem substantially easier to solve,
+              offering a simpler and more effective alternative to adding complexity to the learning process itself.
             </p>
           </details>
 
@@ -273,7 +393,7 @@
             <button class="copy" id="copy-bibtex" type="button">Copy</button>
           </div>
           <!-- TODO: the paper's BibTeX entry. -->
-          <pre id="bibtex" data-todo><code>@misc{leanretarget,
+          <pre id="bibtex"><code>@misc{leanretarget,
   title  = {LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?},
   author = {Yu, Mingrui and Jia, Yufei and Cheng, Hao-Fang and Wang, Changhao and Jiang, Yongpeng and Zhao, Shuqi and Wang, Yixiao and Tomizuka, Masayoshi},
   year   = {2026},
@@ -300,8 +420,8 @@
 
     <footer class="foot wrap">LeanRetarget</footer>
 
-    <script src="assets/js/content.js?v=20261224-8"></script>
-    <script src="assets/js/media.js?v=20261224-8"></script>
-    <script src="assets/js/main.js?v=20261224-8"></script>
+    <script src="assets/js/content.js?v=20261224-19"></script>
+    <script src="assets/js/media.js?v=20261224-19"></script>
+    <script src="assets/js/main.js?v=20261224-19"></script>
   </body>
 </html>
