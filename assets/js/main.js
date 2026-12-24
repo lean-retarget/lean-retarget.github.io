@@ -396,6 +396,62 @@
     go(0);
   })();
 
+  // ---- Loops of the story -----------------------------------------------------------------------
+  // They play while on screen and are fetched shortly before. With reduced motion they wait for a click.
+
+  // Like the cases they are fetched whole, so that step 2 can jump on any server.
+
+  const loops = new Map(); // video -> promise that it has its clip
+  function loadLoop(video) {
+    if (!loops.has(video)) {
+      const address = video.getAttribute("src");
+      pinned.add(address);
+      const loaded = fetchClip(address).then(
+        (source) => (video.src = source),
+        function () {}, // the browser streams the address it has
+      );
+      loops.set(video, loaded);
+    }
+    return loops.get(video);
+  }
+  document.querySelectorAll("video[data-loop]").forEach(function (video) {
+    if (reducedMotion) {
+      video.controls = !video.closest(".contrast");
+      return;
+    }
+    let near = false;
+    new IntersectionObserver(
+      function (entries) {
+        near = entries[entries.length - 1].isIntersecting;
+        if (!near) return video.pause();
+        loadLoop(video).then(function () {
+          if (near) video.play().catch(function () {});
+        });
+      },
+      { rootMargin: "100px" },
+    ).observe(video);
+  });
+
+  // Step 2: its clip shows the direct commands, then from SWITCH s the optimised ones (page_clips.py).
+  (function () {
+    const SWITCH = 3;
+    const commands = $("commands");
+    const clip = $("commands-clip");
+    const show = () => press(commands, clip.currentTime < SWITCH ? "direct" : "optimized");
+    clip.addEventListener("timeupdate", show);
+    clip.addEventListener("seeked", show);
+    commands.addEventListener("click", function (event) {
+      const button = event.target.closest("button");
+      if (!button) return;
+      press(commands, button.value);
+      loadLoop(clip).then(function () {
+        clip.currentTime = button.value === "direct" ? 0.3 : SWITCH + 0.6; // past the fade, and once it has caught up
+        if (!reducedMotion) clip.play().catch(function () {});
+      });
+    });
+    press(commands, "direct");
+  })();
+
   // ---- Task player ------------------------------------------------------------------------------
 
   const stage = $("stage");
@@ -598,6 +654,22 @@
     wall.append(row);
   });
 
+  // The kinds of task: the others step back, and stay where they are.
+  const filters = $("filters");
+  [["", "All " + tasks.length]].concat(Object.values(data.attributes).map((kind) => [kind, kind])).forEach(function ([value, label]) {
+    const button = el("button", "", label);
+    button.type = "button";
+    button.value = value;
+    filters.append(button);
+  });
+  filters.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
+    if (!button) return;
+    press(filters, button.value);
+    tasks.forEach((task) => cells.get(task.key).classList.toggle("is-other", button.value !== "" && !task.attributes.includes(button.value)));
+  });
+  press(filters, "");
+
   function drawThumbnails() {
     tasks.forEach(function (task) {
       const cell = cells.get(task.key);
@@ -615,7 +687,7 @@
   const webgl = Boolean(document.createElement("canvas").getContext("webgl2"));
   setMode(window.matchMedia("(max-width: 640px)").matches ? "overlay" : webgl ? "3d" : "split");
   setRobot(robotKey);
-  select(linked || tasks.find((task) => has(task, robotKey)) || tasks[0]);
+  select(linked || taskAt(data.first) || tasks[0]);
   if (linked) stage.scrollIntoView();
   window.addEventListener("hashchange", function () {
     const task = taskAt(location.hash.slice(1));

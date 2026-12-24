@@ -10,11 +10,24 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Design
 
 The page should hold nothing that is not needed. White ground (`#ffffff`), titles `#171717`, text
-`#555555`, hairlines `#e5e5e5`, and one accent (`#667c70`) that marks
-the task being played. One type family in weights 400 to 600: Inter for text, and Inter Tight,
+`#555555`, hairlines `#e5e5e5`, and one accent (`#285780`, the launch
+video's blue) that stands for LeanRetarget and marks the task being played; other methods are grey. One type family in weights 400 to 600: Inter for text, and Inter Tight,
 its display cut, for the title, headings and large figures, set large and lightly tracked with room
 around them. Corners of at most 4 px; no cards, shadows, gradients or dark theme. Sections are 80 to
 120 px apart.
+
+## Story
+
+The page follows the launch video's argument, at the reader's pace. Each section answers what the one before leaves open:
+
+1. **What** (`#cases`): the task in one sentence, and what it looks like. Then the video, for those who prefer it.
+2. **The question** (`#question`): it looks hard, so methods keep adding; are we overcomplicating it? One hand,
+   between what methods add and what is left without it. The page never takes over the scrolling; the staged version of this is the video's.
+3. **The answer** (`#lean`): lean, and what it achieves.
+4. **Why it works** (`#method`): better starting points, not more machinery. One notebook through the three steps.
+5. **The evidence** (`#evidence`): the paper's Table I in full, then compute time.
+6. **See for yourself** (`#tasks`): the same notebook in 3D, and the 49 others.
+7. **The conclusion** (`#conclusion`): the answer to the title.
 
 ## Layout
 
@@ -29,6 +42,7 @@ around them. Corners of at most 4 px; no cards, shadows, gradients or dark theme
 | `assets/js/scene3d.js` | Draws a 3D scene; copied unchanged from DexRetargetBench.github.io |
 | `assets/vendor/three/` | three.js r187 (MIT), loaded only for the 3D view |
 | `assets/media/cases/` | The opening cases: pairs of square clips and their first frames |
+| `assets/media/story/` | Loops of the question and the three steps, cut by `launch_video/page_clips.py` of lean-retarget/media |
 | `assets/media/tasks/` | The robots' rollouts of the 50 tasks: clips, stills and 3D tracks |
 | `assets/img/` | Method figure, favicon, link preview image |
 | `assets/fonts/` | Self-hosted Inter and Inter Tight (SIL OFL 1.1) |
@@ -36,19 +50,14 @@ around them. Corners of at most 4 px; no cards, shadows, gradients or dark theme
 
 ## Before launch
 
-The page is a draft: `<html data-draft>` outlines every placeholder, and each one has a `TODO`
-comment (`grep -n TODO index.html`).
+What is still to come has a `TODO` comment (`grep -n TODO index.html`). With `<html data-draft>`, the page outlines every
+element marked `data-todo`.
 
-- Venue, once accepted.
-- Paper link, in the navigation and on the button: give it an `href` and remove `aria-disabled`.
-- Code link, once it is released: the button says "coming soon" until then.
-- Abstract of the paper's public version.
-- Teaser video: `assets/media/teaser.mp4`; the tag to use is in `index.html`.
-- LeanRetarget's entry on the DexRetargetBench leaderboard, which the page points to for every comparison.
-- Rollout clips: every task, for each robot in `robots`; remove a robot that has none.
-- Titles of the tasks that have none in `content.js`.
+- Paper link, in the navigation and on the button.
+- Code link, once it is released.
 - BibTeX entry: check the type, year and link once the paper is public.
-- Remove `data-draft` from `<html>` and the `<meta name="robots" content="noindex">` tag.
+- The final cut of `assets/media/teaser.mp4`.
+- Remove the `<meta name="robots" content="noindex">` tag.
 
 ## Clips
 
