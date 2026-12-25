@@ -45,7 +45,7 @@ The page follows the launch video's argument, at the reader's pace. Each section
 | `assets/media/cases/` | The opening cases: pairs of square clips and their first frames |
 | `assets/media/story/` | Loops of the question and the three steps, cut by `launch_video/page_clips.py` of lean-retarget/media |
 | `assets/media/tasks/` | The robots' rollouts of the 50 tasks: clips, stills and 3D tracks |
-| `assets/img/` | Method figure, favicon, link preview image |
+| `assets/img/` | Method figure, favicon, link preview image, the universities' logos |
 | `assets/fonts/` | Self-hosted Inter and Inter Tight (SIL OFL 1.1) |
 | `tools/add_clip.sh` | Adds a clip |
 
