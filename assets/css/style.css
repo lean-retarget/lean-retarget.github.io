@@ -297,11 +297,6 @@ h1 {
   border-color: var(--ink);
   color: var(--bg);
 }
-.soon {
-  color: var(--text);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
 [aria-disabled="true"] {
   cursor: default;
 }
@@ -1189,9 +1184,6 @@ pre {
     height: 40px;
     padding-inline: 12px;
     font-size: 0.875rem;
-  }
-  .soon {
-    font-size: 0.75rem;
   }
   .cases {
     --case: calc(100vw - 2 * var(--gutter));
