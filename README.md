@@ -43,7 +43,7 @@ The page follows the launch video's argument, at the reader's pace. Each section
 | `assets/js/scene3d.js` | Draws a 3D scene; copied unchanged from DexRetargetBench.github.io |
 | `assets/vendor/three/` | three.js r187 (MIT), loaded only for the 3D view |
 | `assets/media/cases/` | The opening cases: pairs of square clips and their first frames |
-| `assets/media/story/` | Loops of the question and the three steps, cut by `launch_video/page_clips.py` of lean-retarget/media |
+| `assets/media/story/` | Loops of the question and the three steps, cut by `homepage/page_clips.py` of lean-retarget/media |
 | `assets/media/tasks/` | The robots' rollouts of the 50 tasks: clips, stills and 3D tracks |
 | `assets/img/` | Method figure, favicon, link preview image, the universities' logos |
 | `assets/fonts/` | Self-hosted Inter and Inter Tight (SIL OFL 1.1) |
