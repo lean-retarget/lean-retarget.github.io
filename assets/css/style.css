@@ -297,10 +297,8 @@ h1 {
   border-color: var(--ink);
   color: var(--bg);
 }
-.button-soon {
-  color: var(--text);
-}
 .soon {
+  color: var(--text);
   font-size: 0.8125rem;
   font-weight: 400;
 }
@@ -1306,6 +1304,20 @@ pre {
   .figure img {
     width: 760px;
     max-width: none;
+  }
+}
+
+/* The narrowest phones: the name and the three links still fit on one line. */
+@media (max-width: 380px) {
+  .nav {
+    gap: 12px;
+    font-size: 0.8125rem;
+  }
+  .nav nav {
+    gap: 12px;
+  }
+  .wordmark {
+    font-size: 1rem;
   }
 }
 

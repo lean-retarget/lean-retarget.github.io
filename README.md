@@ -54,7 +54,7 @@ The page follows the launch video's argument, at the reader's pace. Each section
 What is still to come has a `TODO` comment (`grep -n TODO index.html`). With `<html data-draft>`, the page outlines every
 element marked `data-todo`.
 
-- Code link, once it is released.
+- "coming soon" on the code button: drop it once the code is in the repository.
 - The final cut of `assets/media/teaser.mp4`.
 - Remove the `<meta name="robots" content="noindex">` tag.
 
