@@ -54,9 +54,7 @@ The page follows the launch video's argument, at the reader's pace. Each section
 What is still to come has a `TODO` comment (`grep -n TODO index.html`). With `<html data-draft>`, the page outlines every
 element marked `data-todo`.
 
-- Paper link, in the navigation and on the button.
 - Code link, once it is released.
-- BibTeX entry: check the type, year and link once the paper is public.
 - The final cut of `assets/media/teaser.mp4`.
 - Remove the `<meta name="robots" content="noindex">` tag.
 
