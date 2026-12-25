@@ -55,7 +55,6 @@ What is still to come has a `TODO` comment (`grep -n TODO index.html`). With `<h
 element marked `data-todo`.
 
 - The final cut of `assets/media/teaser.mp4`.
-- Remove the `<meta name="robots" content="noindex">` tag.
 
 ## Clips
 
